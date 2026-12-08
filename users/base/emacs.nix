@@ -243,7 +243,7 @@
     doomSource = compiledCore;
     doomModules = compiledModules;
     experimentalFetchTree = true;
-    toInit = lib.const (lib.const "");
+    # toInit = lib.const (lib.const "");
   };
 
   doomDepsNativeLisp = "${realDoom.doomEmacs.emacsWithPackages.deps}/share/emacs/native-lisp";
