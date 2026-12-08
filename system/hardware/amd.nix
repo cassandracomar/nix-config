@@ -86,9 +86,9 @@ in {
     package = corefreq;
   };
   services.xserver.deviceSection = ''Option "TearFree" "true"'';
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
     package = pkgs.scx.rustscheds;
   };
 
