@@ -4,7 +4,10 @@
   lib,
   ...
 }: let
-  autofdo-kernel = pkgs.cachyosKernels.linux-cachyos-latest-zen4;
+  autofdo-kernel = pkgs.cachyosKernels.linux-cachyos-rc-lto.override (old: {
+    autofdo = ../../kernel.afdo;
+    processorOpt = "zen4";
+  });
 
   autofdo-profile = pkgs.writeScriptBin "autofdo-profile" ''
     #!${pkgs.runtimeShell}
