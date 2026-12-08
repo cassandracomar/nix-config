@@ -23,15 +23,7 @@
   };
   programs.afew = {
     enable = true;
-    package = pkgs.afew.overrideAttrs (old: {
-      sphinxBuilders = ["html man"];
-      makeWrapperArgs = [
-        "--prefix"
-        "PATH"
-        ":"
-        "${pkgs.notmuch}/bin"
-      ];
-    });
+    package = pkgs.afew;
     extraConfig = ''
       [SpamFilter]
       [KillThreadsFilter]
