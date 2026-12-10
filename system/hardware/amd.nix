@@ -4,8 +4,17 @@
   lib,
   ...
 }: let
-  autofdo-kernel = pkgs.cachyosKernels.linux-cachyos-latest-lto-zen4.override (old: {
+  autofdo-kernel = pkgs.cachyosKernels.linux-cachyos-rc-lto.override (old: {
     autofdo = ../../kernel.afdo;
+    processorOpt = "zen4";
+    structuredExtraConfig = with lib.kernel; {
+      VIDEO_MAXIM_SERDES = no;
+
+      # Disable chip drivers that `select VIDEO_MAXIM_SERDES`
+      VIDEO_MAX96717 = lib.mkForce no;
+      VIDEO_MAX96724 = lib.mkForce no;
+      VIDEO_MAX9296A = lib.mkForce no;
+    };
   });
 
   autofdo-profile = pkgs.writeScriptBin "autofdo-profile" ''
