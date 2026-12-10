@@ -95,10 +95,15 @@
         rofi-screenshot = prev.callPackage ./packages/rofi-screenshot.nix {};
         mkCachyPackageSet = kernel:
           helpers.kernelModuleLLVMOverride ((prev.linuxKernel.packagesFor kernel).extend (final': prev': {
-            zfs_cachyos = final'.callPackage "${cachyos-kernel}/zfs-cachyos" {
-              inherit inputs kernel;
-              variant = "linux-cachyos";
-            };
+            zfs_cachyos =
+              (final'.callPackage "${cachyos-kernel}/zfs-cachyos" {
+                inherit inputs kernel;
+                variant = "linux-cachyos";
+              }).overrideAttrs (old: {
+                # the zfs make flags are generated with bad settings from the base kernel.
+                # these get set correctly via the helpers.
+                makeFlags = [];
+              });
           }));
         nix-output-monitor = nix-output-monitor.packages.${system}.default;
         davmail = prev.davmail.overrideAttrs (old: {
