@@ -63,11 +63,11 @@
     "doom-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1793216935,
-        "narHash": "sha256-QldeaJInhS0gjLUwqk4IBgcGtdDs4fIe7inLsrwbLcQ=",
+        "lastModified": 1796939966,
+        "narHash": "sha256-6JtOBZ8fiTSi/oBdUisUGxX6gWhaA6+u8QEXZGNFXeU=",
         "owner": "cassandracomar",
         "repo": "doom-config",
-        "rev": "68e7efa905508e52e0c6c24f6f3f72ac7f32395e",
+        "rev": "fac8484af3d634d8c54546888dff7c2b1a5ebd73",
         "type": "github"
       },
       "original": {
@@ -566,11 +566,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1796938842,
-        "narHash": "sha256-7dTjX02heejQ3G5sw9/DjvnfToc9STRDnHVYhbE8wTE=",
+        "lastModified": 1796939524,
+        "narHash": "sha256-2dB08dNvVY/koDrPVRtvD3SpJtKAH4VHpSolL/I1+rU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "73c7c0ec55c79c6f587990d755a1d7ec64263141",
+        "rev": "c1d3401c6c9d267d0787b4d2951ff1b6fb8768e9",
         "type": "github"
       },
       "original": {
