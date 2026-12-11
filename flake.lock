@@ -63,11 +63,11 @@
     "doom-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1796939966,
-        "narHash": "sha256-6JtOBZ8fiTSi/oBdUisUGxX6gWhaA6+u8QEXZGNFXeU=",
+        "lastModified": 1797009902,
+        "narHash": "sha256-XTBjtDac9KEYGm3mcpez1+IGgp7Vq4Pd3nzv9PCGE/8=",
         "owner": "cassandracomar",
         "repo": "doom-config",
-        "rev": "fac8484af3d634d8c54546888dff7c2b1a5ebd73",
+        "rev": "2e1cd43f533b0dfecc0c4184064392dc432f5782",
         "type": "github"
       },
       "original": {
@@ -566,11 +566,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797008379,
-        "narHash": "sha256-Xl+8HCtTn6ocrrN8zhg/Ta0f9Plu5op+A1mBjTdWOIQ=",
+        "lastModified": 1797009815,
+        "narHash": "sha256-3i+fCG8InZkCrl0Ge+Gv8elFgKdqiWkB8VygNX93Oxs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "44be52c2f1aea3f99dcbf6bc03c9069f0969d415",
+        "rev": "4c9e3e363f2c4f170d9047376d41af36923d9b78",
         "type": "github"
       },
       "original": {
@@ -600,11 +600,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797008892,
-        "narHash": "sha256-edBLFog97PC9zuVomHl5AeTT3ToWfB9CKWRcpAnEhsw=",
+        "lastModified": 1797009350,
+        "narHash": "sha256-q1FHwp6eKIkXOCVj0xh1xs0n86IQyekLrrN6h/npKZ0=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "11ef8ec0886be7c04058e3a8da90791f1db9414f",
+        "rev": "41761de0df160b7db317da694942c3f11195d558",
         "type": "github"
       },
       "original": {
