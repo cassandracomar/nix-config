@@ -63,11 +63,11 @@
     "doom-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1797344453,
-        "narHash": "sha256-1uZn93V6Lpdz3QZzELrTBaHNtCKBC6j+Dtp/LlH6kDw=",
+        "lastModified": 1797344553,
+        "narHash": "sha256-RVrvn4gFe3KCtcJbciKk+MO546AllyjIrPjUjPGWA5A=",
         "owner": "cassandracomar",
         "repo": "doom-config",
-        "rev": "75ffe07668907d9b20fea4908bca1803af2f1aec",
+        "rev": "c46878659ed898e2bd235d81f8a2f0bcf8e25448",
         "type": "github"
       },
       "original": {
