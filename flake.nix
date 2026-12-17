@@ -120,6 +120,9 @@
           doCheck = false;
         });
         notmuch = prev.notmuch.override {withEmacs = false;};
+        pinnacle = prev.pinnacle.overrideAttrs (old: {
+          doCheck = false;
+        });
       })
       (final: prev: let
         gotmpl-grammar = prev.tree-sitter.buildGrammar {
