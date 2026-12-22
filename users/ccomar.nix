@@ -2,7 +2,6 @@
   pkgs,
   config,
   lib,
-  inputs,
   ...
 }: let
   git_config = {
@@ -362,7 +361,7 @@ in {
     vulkan-tools
     mesa-demos
     mermaid-cli
-    nvtopPackages.full
+    nvtop
     gh
     nix-output-monitor
     opentofu
@@ -895,7 +894,7 @@ in {
             backup-directory-alist '(("." . "~/.cache/doom/nix/backup/")))
       (add-to-list 'load-path "${config.programs.doom-emacs.doomDir}")
       (require '+khalel)
-      (setq khalel-khal-command "${inputs.nixpkgs-master.legacyPackages.x86_64-linux.khal}/bin/khal")
+      (setq khalel-khal-command "${config.programs.khal.package}/bin/khal")
       (+khalel-import-events-per-calendar)
       (kill-emacs 0)
     '';
@@ -912,7 +911,6 @@ in {
 
   programs.khal = {
     enable = true;
-    package = inputs.nixpkgs-master.legacyPackages.x86_64-linux.khal;
     locale = {
       timeformat = "%H:%M";
       dateformat = "%Y-%m-%d";
