@@ -13,7 +13,7 @@
     zenith
     lsof
     powertop
-    pwgen-secure
+    # pwgen-secure
     pwgen
     cachix
     gnupg
