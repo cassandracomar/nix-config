@@ -48,6 +48,7 @@
       export RANLIB=${pkgs.llvm}/bin/llvm-ranlib
     '';
     configureFlags = old.configureFlags ++ ["--enable-link-time-optimization" "--without-included-regex"];
+    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.llvmPackages.bintools];
 
     # Extra compiler flags (Clang-flavored)
     NIX_CFLAGS_COMPILE = toString (
@@ -64,6 +65,13 @@
       ]
       ++ old.NIX_CFLAGS_COMPILE or []
     );
+    NIX_CFLAGS_LINK = toString ([
+        "-fuse-ld=lld"
+        "-flto=full"
+        # "-fcs-profile-generate"
+        "-fprofile-use=${profdata}"
+      ]
+      ++ old.NIX_CFLAGS_LINK or []);
     NIX_LDFLAGS = toString (
       [
         "-O2"
@@ -312,48 +320,6 @@ in {
           RestartSec = 2;
         };
         Install.WantedBy = ["graphical-session.target"];
-      };
-
-      llama-cpp = {
-        Unit = {
-          Description = "run llama.cpp";
-          StopWhenUnneeded = true;
-        };
-        Service = {
-          Type = "exec";
-          Restart = "no";
-          ExecStart = "${config.home.homeDirectory}/src/models/qwen3.5/start-server.sh";
-          Environment = ["GGML_VK_ALLOW_GRAPHICS_QUEUE=1"];
-        };
-      };
-      llama-cpp-proxy = {
-        Unit = {
-          Description = "proxy for llama.cpp";
-          Requires = ["llama-cpp.service"];
-          After = ["llama-cpp.service"];
-          BindsTo = ["llama-cpp.service"];
-        };
-        Service = {
-          Type = "notify";
-          ExecStartPre = ''${pkgs.runtimeShell} -c 'until curl -I http://127.0.0.1:8002/health | grep "200 OK"; do sleep 1; done' '';
-          ExecStart = "/run/current-system/systemd/lib/systemd/systemd-socket-proxyd 127.0.0.1:8002 --exit-idle-time=60min";
-          TimeoutStartSec = "30s";
-        };
-      };
-    };
-    sockets = {
-      llama-cpp-proxy = {
-        Unit = {
-          Description = "socket for llama.cpp activation";
-        };
-        Socket = {
-          Accept = false;
-          ListenStream = 8001;
-          NoDelay = true;
-        };
-        Install = {
-          WantedBy = ["sockets.target"];
-        };
       };
     };
   };

@@ -85,6 +85,7 @@
       export RANLIB=${pkgs.llvm}/bin/llvm-ranlib
     '';
     configureFlags = old.configureFlags ++ ["--enable-link-time-optimization" "--without-included-regex"];
+    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.llvmPackages.bintools];
 
     # Extra compiler flags (Clang-flavored)
     NIX_CFLAGS_COMPILE = toString (
@@ -101,6 +102,13 @@
       ]
       ++ old.NIX_CFLAGS_COMPILE or []
     );
+    NIX_CFLAGS_LINK = toString ([
+        "-fuse-ld=lld"
+        "-flto=full"
+        # "-fcs-profile-generate"
+        "-fprofile-use=${profdata}"
+      ]
+      ++ old.NIX_CFLAGS_LINK or []);
     NIX_LDFLAGS = toString (
       [
         "-O2"
@@ -363,7 +371,7 @@ in {
     mermaid-cli
     nvtop
     gh
-    nix-output-monitor
+    rom
     opentofu
     tofu-ls
     prettier
