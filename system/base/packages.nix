@@ -33,9 +33,8 @@
       x11Support = true;
       cairo = pkgs.cairo;
     })
-    nix-output-monitor
     nh
-    llama-cpp-vulkan
+    rom
     protonup-qt
   ];
 

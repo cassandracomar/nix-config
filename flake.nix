@@ -35,8 +35,6 @@
 
   inputs.nixgl.url = "github:nix-community/nixGL";
   inputs.nixgl.inputs.nixpkgs.follows = "nixpkgs";
-  inputs.nix-output-monitor.url = "github:maralorn/nix-output-monitor";
-  inputs.nix-output-monitor.inputs.nixpkgs.follows = "nixpkgs";
   inputs.nh.url = "github:nix-community/nh";
   inputs.nh.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -52,7 +50,6 @@
     nix-doom,
     nixgl,
     cachyos-kernel,
-    nix-output-monitor,
     nh,
     ...
   } @ inputs: let
@@ -104,7 +101,6 @@
                 makeFlags = [];
               });
           }));
-        nix-output-monitor = nix-output-monitor.packages.${system}.default;
         davmail = prev.davmail.overrideAttrs (old: {
           version = "7.0.0";
           src = prev.fetchFromGitHub {
