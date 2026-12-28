@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   nix.settings.trusted-users = ["root"];
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = ["nix-command" "flakes" "pipe-operator"];
 
   users.users.root = {shell = pkgs.zsh;};
 

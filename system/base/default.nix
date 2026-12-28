@@ -10,11 +10,6 @@
 
   nix = {
     package = pkgs.lixPackageSets.latest.lix;
-    extraOptions = ''
-      experimental-features = nix-command flakes pipe-operator
-      keep-outputs = true
-      keep-derivations = true
-    '';
     checkConfig = false;
     distributedBuilds = true;
     buildMachines = [
@@ -39,6 +34,8 @@
       builders = "@/etc/nix/machines";
       builders-use-substitutes = true;
       deprecated-features = "url-literals";
+      keep-outputs = true;
+      keep-derivations = true;
     };
     gc = {
       automatic = true;

@@ -4,15 +4,14 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }: {
   imports = [
     ../system/hardware/amd.nix
     ../system/hardware/acpid.nix
   ];
-  nix.extraOptions = ''
-    system-features = gccarch-znver3 gccarch-znver4 gccarch-znver5 kvm nixos-test benchmark
-  '';
+  nix.settings = {system-features = lib.mkForce ["gccarch-znver3" "gccarch-znver4" "gccarch-znver5" "kvm" "nixos-test" "benchmark"];};
 
   console.font = "ter-v32b";
   boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "thunderbolt" "usb_storage" "usbhid" "sd_mod"];
