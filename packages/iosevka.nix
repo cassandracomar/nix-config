@@ -15,6 +15,15 @@
       set = "-Custom";
     }).overrideAttrs (old: {
       requiredSystemFeatures = (old.requiredSystemFeatures or []) ++ ["big-parallel"];
+      buildPhase = ''
+        export HOME=$TMPDIR
+        runHook preBuild
+
+        # pipe to cat to disable progress bar
+        npm run build --no-update-notifier -- --targets=ttf::"$pname" --jCmd=$NIX_BUILD_CORES --verbosity=9 | cat
+
+        runHook postBuild
+      '';
     });
   iosevka-custom-mono = iosevka-custom.override {
     privateBuildPlan = privateBuildPlan // {spacing = "term";};
