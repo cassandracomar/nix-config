@@ -108,28 +108,6 @@
     SUBSYSTEMS=="usb", ATTRS{idVendor}=="268b", MODE:="0666", GROUP="users"
   '';
 
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-vulkan;
-    loadModels = ["deepseek-r1:latest"];
-    openFirewall = true;
-  };
-  # make sure amdgpu has initialized.
-  systemd.services = {
-    ollama = {
-      wantedBy = lib.mkForce ["graphical.target"];
-      after = lib.mkForce ["graphical.target" "network-online.target"];
-      wants = lib.mkForce ["network-online.target"];
-      environment = {
-        GGML_VK_VISIBLE_DEVICES = "0";
-      };
-    };
-    ollama-model-loader = {
-      wantedBy = lib.mkForce ["ollama.service"];
-      wants = ["network-online.target"];
-    };
-  };
-
   programs.fish = {
     enable = true;
     vendor = {
